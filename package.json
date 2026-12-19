@@ -1,0 +1,39 @@
+{
+  "name": "bidwell",
+  "version": "1.0.0",
+  "description": "Paste an Upwork job post, get a straight verdict on whether to bid, the red flags, and a proposal draft in your own voice. Runs in your browser with your own Claude key.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/bidwell",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/bidwell.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/bidwell/issues"
+  },
+  "keywords": [
+    "upwork",
+    "freelancing",
+    "proposals",
+    "cover-letter",
+    "claude",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

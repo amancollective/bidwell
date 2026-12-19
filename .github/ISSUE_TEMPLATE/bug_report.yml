@@ -1,0 +1,32 @@
+name: Something's broken
+description: Bidwell isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Setting up my profile and key
+        - The verdict and red flags
+        - The proposal draft
+        - Running it on my own computer
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you expected. If it's about one job, paste a short part of it with the client's details removed. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Chrome on Windows, Safari on iPhone

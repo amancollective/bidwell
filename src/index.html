@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bidwell: should you bid, and what to say</title>
+  <meta name="description" content="Paste a job post. Get a straight verdict on whether to bid, the red flags, and a proposal draft in your own voice. Runs in your browser with your own Claude key.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.anthropic.com; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Bidwell" class="logo" width="101" height="34">
+    <nav>
+      <button class="link" id="open-settings" type="button" aria-controls="settings" aria-expanded="false">Your profile and key</button>
+      <a class="link" href="https://github.com/amancollective/bidwell">How it works</a>
+    </nav>
+  </header>
+
+  <section id="settings" class="settings" hidden aria-labelledby="settings-h">
+    <form id="settings-form" novalidate>
+      <h2 id="settings-h">Your profile and key</h2>
+      <p class="quiet">Bidwell keeps these in this browser only. Your profile goes to Claude with each job you read, and nowhere else.</p>
+      <div class="grid2">
+        <div>
+          <label>Claude API key
+            <input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+          </label>
+          <p class="hint">Make one in the <a href="https://platform.claude.com" target="_blank" rel="noopener noreferrer">Claude Console</a>, ideally with a monthly spend limit. Each job costs a few cents.</p>
+          <label class="check"><input name="remember" type="checkbox"> Remember the key on this device</label>
+          <p class="hint">Off: the key is forgotten when you close this tab.</p>
+          <label>Model
+            <select name="model"></select>
+          </label>
+        </div>
+        <div>
+          <label>Your name <input name="name" maxlength="100" placeholder="How you sign proposals"></label>
+          <label>What you do <textarea name="about" rows="3" placeholder="Who you work for and what you're best at, in two or three sentences."></textarea></label>
+          <label>Skills and tools <textarea name="skills" rows="2"></textarea></label>
+        </div>
+      </div>
+      <label>Proof <span class="hint">projects, results and clients you're happy to mention. Bidwell never invents any.</span>
+        <textarea name="proof" rows="3"></textarea>
+      </label>
+      <div class="grid2">
+        <label>Your rate <span class="hint">optional</span> <input name="rate" maxlength="200"></label>
+        <label>Work you don't take <span class="hint">optional</span> <input name="avoid" maxlength="400"></label>
+      </div>
+      <label>Proposals you've written before <span class="hint">optional: paste one or two, so drafts sound like you</span>
+        <textarea name="samples" rows="4"></textarea>
+      </label>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button class="btn primary" type="submit">Save</button>
+        <button class="btn" type="button" id="close-settings">Close</button>
+        <button class="btn danger" type="button" id="forget">Forget everything</button>
+      </div>
+    </form>
+  </section>
+
+  <main class="layout">
+    <section class="job" aria-labelledby="job-h">
+      <h1 id="job-h">Should you bid?</h1>
+      <p class="quiet">Copy the whole job post from Upwork, including the budget and client details, and paste it here. Bidwell reads only what you paste.</p>
+      <label for="job" class="sr-only">The job post</label>
+      <textarea id="job" rows="16" placeholder="Paste the job post here"></textarea>
+      <div class="actions">
+        <button class="btn primary" id="read" type="button">Read this job</button>
+        <button class="btn" id="example" type="button">Try an example</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="result" aria-labelledby="result-h" aria-live="polite">
+      <h2 id="result-h" class="sr-only">Bidwell's answer</h2>
+      <div id="empty" class="empty">
+        <p><b>What you'll get:</b> a verdict (apply, maybe or skip), what to watch out for, questions worth asking, and a proposal draft written from your profile.</p>
+        <p>You read it, change it, and post it on Upwork yourself. Bidwell never touches your Upwork account.</p>
+      </div>
+      <div id="answer" hidden>
+        <div class="verdict-row">
+          <span id="verdict" class="verdict"></span>
+          <span class="fit"><span id="fit"></span><span class="of">/10 fit</span></span>
+          <span id="example-note" class="example-note" hidden>Example answer</span>
+        </div>
+        <h3>Why</h3>
+        <ul id="why"></ul>
+        <div id="watch-box">
+          <h3>Watch out for</h3>
+          <ul id="watch" class="watch"></ul>
+        </div>
+        <div id="questions-box">
+          <h3>Worth asking the client</h3>
+          <ul id="questions"></ul>
+        </div>
+        <h3><label for="proposal">Proposal draft</label></h3>
+        <textarea id="proposal" rows="14"></textarea>
+        <p class="hint" id="words"></p>
+        <div class="actions">
+          <button class="btn primary" id="copy" type="button">Copy proposal</button>
+        </div>
+        <div class="redraft">
+          <label for="note">Want it different?</label>
+          <div class="redraft-row">
+            <input id="note" maxlength="300" placeholder="For example: shorter, more casual, mention my Klaviyo work">
+            <button class="btn" id="redraft" type="button">Redraft</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">Bidwell is free and open source. It isn't made or endorsed by Upwork. Made by <a href="https://amandudeja.com">Aman Dudeja</a>.</footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
